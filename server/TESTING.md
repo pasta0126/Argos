@@ -5,7 +5,7 @@ Argos es una API HTTP; para probarla sin escribir JSON está el wizard web (abaj
 devuelve la respuesta a cada pregunta con su probabilidad.
 
 - URL base: `https://argos-api.noverso.es`. Hasta el 2026-12-04 era `argos-api.northernarchive.com`
-  (sigue respondiendo sin redirección mientras se migran los clientes; se dará de baja). El host del
+  (ya no responde, `404`). El host del
   wizard web (`argos.noverso.es`) redirige la API con `308`; `curl -L` pierde la clave al cambiar
   de host, así que usa la URL base directamente
 - Wizard web (sin escribir JSON): <https://argos.noverso.es>

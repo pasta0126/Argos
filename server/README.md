@@ -3,8 +3,8 @@
 HTTP API over the [Laya](https://laya.convaiinnovations.com/) decision engine
 (`laya-multilingual` checkpoint): send a text plus typed questions, get calibrated
 answers. Public at `https://argos-api.noverso.es`. Until 2026-12-04 it was
-`argos-api.northernarchive.com`, which is still served as-is (no redirect) while clients
-move over: update the URL in scripts, the old host will go away. Before that the API lived
+`argos-api.northernarchive.com`, which no longer answers (`404`): update the URL in
+scripts. Before that the API lived
 on the web host, now the wizard (`argos.noverso.es`), which answers `308` to the API host for
 `/v1/*`, `/health`, `/docs`, `/redoc` and `/openapi.json`; `curl -L` drops `Authorization`
 across hosts, so update the URL in scripts.

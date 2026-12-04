@@ -24,7 +24,7 @@ Postman o Swagger.
 | | |
 |---|---|
 | Wizard web | <https://argos.noverso.es>: monta la petición paso a paso y muestra la respuesta en barras, con el JSON enviado y recibido |
-| URL base | `https://argos-api.noverso.es` — Hasta el 2026-12-04 era `argos-api.northernarchive.com`, que sigue respondiendo igual (sin redirección) mientras se migran los clientes: cambia la URL, se dará de baja. Antes aún la API estaba en el host del wizard web (`argos.noverso.es`): allí `/v1/*`, `/health` y `/docs` responden `308` a esta URL. Los navegadores lo siguen; `curl -L` quita la cabecera `Authorization` al cambiar de host (→ `401`), así que actualiza la URL en tus scripts |
+| URL base | `https://argos-api.noverso.es` — Hasta el 2026-12-04 era `argos-api.northernarchive.com`, que ya no responde (`404`): cambia la URL. Antes aún la API estaba en el host del wizard web (`argos.noverso.es`): allí `/v1/*`, `/health` y `/docs` responden `308` a esta URL. Los navegadores lo siguen; `curl -L` quita la cabecera `Authorization` al cambiar de host (→ `401`), así que actualiza la URL en tus scripts |
 | Formato | JSON en la petición (`Content-Type: application/json`) y en la respuesta |
 | Autenticación | Cabecera `Authorization: Bearer <api-key>` en todos los `/v1/*`. `/health` es público |
 | Documentación interactiva | Swagger en [`/docs`](https://argos-api.noverso.es/docs): botón **Authorize**, pega la clave sola (sin "Bearer") y usa *Try it out* |
