@@ -21,6 +21,17 @@ services:
       - "traefik.http.routers.argos-web.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}"
       - "traefik.http.routers.argos-web.tls.certresolver=${TRAEFIK_CERTRESOLVER:-le}"
       - "traefik.http.services.argos-web.loadbalancer.server.port=80"
+      # Optional previous host: redirects (302) to ARGOS_WEB_HOST keeping path and query.
+      # Unset: same host at priority 1, so it never wins over the main router.
+      - "traefik.http.routers.argos-web-old.rule=Host(`${ARGOS_WEB_OLD_HOST:-${ARGOS_WEB_HOST}}`)"
+      - "traefik.http.routers.argos-web-old.priority=1"
+      - "traefik.http.routers.argos-web-old.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}"
+      - "traefik.http.routers.argos-web-old.tls.certresolver=${TRAEFIK_CERTRESOLVER:-le}"
+      - "traefik.http.routers.argos-web-old.middlewares=argos-web-to-current"
+      - "traefik.http.routers.argos-web-old.service=argos-web"
+      - "traefik.http.middlewares.argos-web-to-current.redirectregex.regex=^https?://[^/]+/(.*)"
+      - "traefik.http.middlewares.argos-web-to-current.redirectregex.replacement=https://${ARGOS_WEB_HOST}/$${1}"
+      - "traefik.http.middlewares.argos-web-to-current.redirectregex.permanent=false"
 
 networks:
   proxy:

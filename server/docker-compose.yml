@@ -19,6 +19,13 @@ services:
       - traefik.http.routers.argos-api.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
       - traefik.http.routers.argos-api.tls.certresolver=${TRAEFIK_CERTRESOLVER:-le}
       - traefik.http.services.argos-api.loadbalancer.server.port=8080
+      # Optional previous host, served as-is (no redirect) so existing API clients keep
+      # working after a domain change. Unset: same host at priority 1, so it never wins.
+      - traefik.http.routers.argos-api-old.rule=Host(`${ARGOS_API_OLD_HOST:-${ARGOS_API_HOST}}`)
+      - traefik.http.routers.argos-api-old.priority=1
+      - traefik.http.routers.argos-api-old.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
+      - traefik.http.routers.argos-api-old.tls.certresolver=${TRAEFIK_CERTRESOLVER:-le}
+      - traefik.http.routers.argos-api-old.service=argos-api
 
 volumes:
   argos-hf-cache:
