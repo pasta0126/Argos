@@ -4,11 +4,13 @@ Para testers: cómo comprobar en 5 minutos que la API funciona y cómo probar ca
 Argos es una API HTTP; para probarla sin escribir JSON está el wizard web (abajo). Le envías un texto y unas preguntas, y te
 devuelve la respuesta a cada pregunta con su probabilidad.
 
-- URL base: `https://argos-api.northernarchive.com` (antes `argos.northernarchive.com`, que ahora es el wizard web y
-  redirige con `308`; `curl -L` pierde la clave al cambiar de host, cambia la URL)
-- Wizard web (sin escribir JSON): <https://argos.northernarchive.com>
+- URL base: `https://argos-api.noverso.es`. Hasta el 2026-12-04 era `argos-api.northernarchive.com`
+  (sigue respondiendo sin redirección mientras se migran los clientes; se dará de baja). El host del
+  wizard web (`argos.noverso.es`) redirige la API con `308`; `curl -L` pierde la clave al cambiar
+  de host, así que usa la URL base directamente
+- Wizard web (sin escribir JSON): <https://argos.noverso.es>
 - Referencia de cada endpoint con ejemplos de petición y respuesta: [`API.md`](API.md)
-- Swagger (documentación interactiva): <https://argos-api.northernarchive.com/docs>
+- Swagger (documentación interactiva): <https://argos-api.noverso.es/docs>
 - Colección de Postman: [`postman/argos.postman_collection.json`](postman/argos.postman_collection.json)
 - Ejemplos de petición: [`examples/`](examples/)
 
@@ -24,7 +26,7 @@ Authorization: Bearer <tu-api-key>
 ## 1. Prueba de humo (30 segundos)
 
 ```bash
-curl -s https://argos-api.northernarchive.com/health
+curl -s https://argos-api.noverso.es/health
 ```
 
 | Respuesta | Significado |
@@ -39,7 +41,7 @@ Elige el cliente que prefieras. Las tres opciones hacen la misma petición.
 
 ### Opción A — Swagger (navegador, sin instalar nada)
 
-1. Abre <https://argos-api.northernarchive.com/docs>.
+1. Abre <https://argos-api.noverso.es/docs>.
 2. Pulsa **Authorize** (arriba a la derecha), pega la API key **sola, sin escribir "Bearer"**,
    pulsa **Authorize** y cierra el diálogo. Vale para todas las llamadas hasta que recargues.
 3. Despliega `POST /v1/decide` → **Try it out**.
@@ -63,7 +65,7 @@ que añadir la cabecera a mano.
 export ARGOS_KEY=<tu-api-key>
 cd server/examples
 
-curl -s https://argos-api.northernarchive.com/v1/decide \
+curl -s https://argos-api.noverso.es/v1/decide \
   -H "Authorization: Bearer $ARGOS_KEY" \
   -H 'Content-Type: application/json' \
   -d @ticket-department.json
@@ -144,7 +146,7 @@ La lista completa está en `GET /v1/presets`.
 | `POST /v1/presets/router` | Peticiones a un modelo de lenguaje | `difficulty`, `domain`, `needs_tools`, `is_sensitive` |
 
 ```bash
-curl -s https://argos-api.northernarchive.com/v1/presets/triage \
+curl -s https://argos-api.noverso.es/v1/presets/triage \
   -H "Authorization: Bearer $ARGOS_KEY" \
   -H 'Content-Type: application/json' \
   -d @preset-triage.json
@@ -177,7 +179,7 @@ umbral de confianza.
 | `POST /v1/oracle/8ball` | la frase ganadora de las 20 de la bola 8, el porcentaje de cada una (suman 100) y los totales afirmativo, neutro y negativo | ~4 s |
 
 ```bash
-curl -s https://argos-api.northernarchive.com/v1/oracle/8ball \
+curl -s https://argos-api.noverso.es/v1/oracle/8ball \
   -H "Authorization: Bearer $ARGOS_KEY" \
   -H 'Content-Type: application/json' \
   -d '{"question": "¿Me tocará la lotería este año?"}'

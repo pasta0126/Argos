@@ -2,8 +2,10 @@
 
 HTTP API over the [Laya](https://laya.convaiinnovations.com/) decision engine
 (`laya-multilingual` checkpoint): send a text plus typed questions, get calibrated
-answers. Public at `https://argos-api.northernarchive.com`. It moved there from
-`argos.northernarchive.com` (now the web wizard), which answers `308` to the new host for
+answers. Public at `https://argos-api.noverso.es`. Until 2026-12-04 it was
+`argos-api.northernarchive.com`, which is still served as-is (no redirect) while clients
+move over: update the URL in scripts, the old host will go away. Before that the API lived
+on the web host, now the wizard (`argos.noverso.es`), which answers `308` to the API host for
 `/v1/*`, `/health`, `/docs`, `/redoc` and `/openapi.json`; `curl -L` drops `Authorization`
 across hosts, so update the URL in scripts.
 
@@ -11,12 +13,12 @@ across hosts, so update the URL in scripts.
 
 All `/v1/*` endpoints need `Authorization: Bearer <key>` (keys in `.env`, see below).
 
-- **Web wizard:** <https://argos.northernarchive.com> builds a request step by step (custom
+- **Web wizard:** <https://argos.noverso.es> builds a request step by step (custom
   questions or a preset), sends it and shows the answer as bars
   plus the exact request/response JSON and a curl. Code and deploy: [`../web/`](../web/README.md).
 - **API reference with request/response examples for every endpoint** (Spanish):
   [`API.md`](API.md).
-- **Swagger UI:** <https://argos-api.northernarchive.com/docs> (**Authorize** → paste the key
+- **Swagger UI:** <https://argos-api.noverso.es/docs> (**Authorize** → paste the key
   alone, without "Bearer" → *Try it out*); OpenAPI schema at `/openapi.json`. The bearer
   scheme is declared by `HTTPBearer(auto_error=False)` in `auth.py`; it does not change auth.
 - **Postman:** import [`postman/argos.postman_collection.json`](postman/argos.postman_collection.json)
@@ -29,7 +31,7 @@ All `/v1/*` endpoints need `Authorization: Bearer <key>` (keys in `.env`, see be
 ### `POST /v1/decide`
 
 ```bash
-curl -s https://argos-api.northernarchive.com/v1/decide \
+curl -s https://argos-api.noverso.es/v1/decide \
   -H "Authorization: Bearer $ARGOS_KEY" -H 'content-type: application/json' -d '{
   "text": "Me han cobrado dos veces este mes. Quiero un reembolso.",
   "questions": {
@@ -84,7 +86,7 @@ The generic `POST /v1/presets/{name}` still works (`404` for an unknown name) bu
 from Swagger. Request/response examples for every preset: [`API.md`](API.md#endpoints-de-presets).
 
 ```bash
-curl -s https://argos-api.northernarchive.com/v1/presets/triage \
+curl -s https://argos-api.noverso.es/v1/presets/triage \
   -H "Authorization: Bearer $ARGOS_KEY" -H 'content-type: application/json' \
   -d '{"text": "Me habéis cobrado dos veces, quiero que me devolváis el dinero.", "min_confidence": 0.8}'
 ```
@@ -146,7 +148,7 @@ returned. Same auth, queue, `503` and content-free logging as `/v1/decide`.
   (10 affirmative, 5 non-committal, 5 negative). ~3.6–4.2 s.
 
 ```bash
-curl -s https://argos-api.northernarchive.com/v1/oracle/8ball \
+curl -s https://argos-api.noverso.es/v1/oracle/8ball \
   -H "Authorization: Bearer $ARGOS_KEY" -H 'content-type: application/json' \
   -d '{"question": "¿Me tocará la lotería este año?"}'
 ```
@@ -273,5 +275,5 @@ docker run --rm --env-file .env -v $PWD/argos_api:/app/argos_api:ro -v $PWD/eval
 cd ~/argos/server
 docker compose up -d --build
 docker compose logs -f argos-api        # wait for "model laya-multilingual loaded"
-curl -s https://argos-api.northernarchive.com/health
+curl -s https://argos-api.noverso.es/health
 ```

@@ -6,11 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Argos is a self-hosted HTTP API that exposes the [Laya](https://laya.convaiinnovations.com/)
 decision engine (`pip install laya`: typed choice / score / yes-no decisions over text with
-calibrated probabilities) at `argos-api.northernarchive.com`. The decisions behind it (FastAPI
+calibrated probabilities) at `argos-api.noverso.es`. The decisions behind it (FastAPI
 wrapper instead of `laya-serve`, `laya-multilingual` checkpoint only, bearer API keys) are in
 the archived changes' `design.md` under `openspec/changes/archive/`; current requirements in
 `openspec/specs/`. Limits, performance numbers and Laya accuracy caveats: `server/README.md`.
-Web wizard at `argos.northernarchive.com` (`web/`, Vite + React static build behind nginx; calls
+Web wizard at `argos.noverso.es` (`web/`, Vite + React static build behind nginx; calls
 the API cross-origin, allowed by `ARGOS_CORS_ORIGINS`; the old API paths on that host 308 to
 the API host). Hosts are not hardcoded: they come from `server/.env` (`ARGOS_API_HOST`) and
 `web/.env` (`ARGOS_WEB_HOST`, `ARGOS_API_URL`, `ARGOS_LEGACY_API_URL`); the root README is a
