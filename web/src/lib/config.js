@@ -6,5 +6,5 @@ export const PUBLIC_API_URL = API_URL || globalThis.location?.origin || ''
 
 // Laya release the API runs on, shown in the footer. Must match the pin in
 // server/requirements.txt (config.test.js fails if they drift).
-export const LAYA_VERSION = '0.3.22'
+export const LAYA_VERSION = '0.5.13'
 export const LAYA_URL = 'https://laya.convaiinnovations.com/'

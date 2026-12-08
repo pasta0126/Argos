@@ -199,11 +199,11 @@ Laya is a fast zero-shot base, not an oracle. From its own docs and our tests:
 
 ## Performance on void-server
 
-Raspberry Pi 4B, laya 0.3.22, torch 2.14.1+cpu, 3 threads, model revision `55cf4c4e`:
+Raspberry Pi 4B, laya 0.5.13, torch 2.14.1+cpu, 3 threads, model revision `55cf4c4e`:
 
 | | |
 |---|---|
-| Model load (weights cached) | ~55–65 s |
+| Model load (weights cached) | ~25–40 s |
 | Resident memory | ~2.1 GB steady, ~2.6 GB peak |
 | 1 question (warm) | ~1.1 s |
 | 3 questions (warm) | ~2.3 s |

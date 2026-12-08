@@ -22,7 +22,7 @@ regenerate its example responses against the live service when the contract or p
 ```bash
 .venv/bin/python -m pytest                                   # fast tests, fake engine, no torch
 .venv/bin/python -m pytest tests/test_decide.py::test_over_limit_is_413   # single test
-docker compose up -d --build && docker compose logs -f argos-api          # deploy; model loads ~65 s
+docker compose up -d --build && docker compose logs -f argos-api          # deploy; model loads ~25–40 s
 ```
 
 The real-model smoke test (`pytest -m model`, deselected by default) runs inside the image —
